@@ -9,6 +9,12 @@ $ git clone https://github.com/rhighs/jsonc.git
 $ gcc -Wall -c json.c -std=c99
 ```
 
+Run the tests with:
+
+```shell
+$ make check
+```
+
 ## Docs
 
 ### `JSON_GET(value, type, keys...)`
@@ -111,5 +117,10 @@ Returns: JSON property with the specified key and value.
 Creates a JSON object with a list of properties.
 
 Returns: JSON object containing the specified properties.
+
+## Known limitations
+
+- If growing an object's storage fails, the library aborts with an assertion instead of returning an error.
+- Setting an existing key with `JSON_SET` does not free the value it replaces, so that memory leaks.
 
 ## [LICENSE](https://github.com/rhighs/jsonc/blob/master/LICENSE)

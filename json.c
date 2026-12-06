@@ -471,16 +471,15 @@ void * __json_object_set_in_place(const json_object_t object, const char *key,
 
 void * __json_object_add(json_object_t *object, const char *key,
         const json_value_type_t type) {
-    // Check for any room left in mem
     if ((object->len + 1) * sizeof(json_property_t) >= object->__props_cap) {
         object->__props_cap += object->__props_cap / 2;
         object->props = realloc(object->props, object->__props_cap);
-        JSON_ASSERT(object->props != NULL); // FIXME: return error to the caller
+        JSON_ASSERT(object->props != NULL);
     }
     if ((object->len + 1) * sizeof(char) >= object->__keys_cap) {
         object->__keys_cap += object->__keys_cap / 2;
         object->keys = realloc(object->keys, object->__keys_cap);
-        JSON_ASSERT(object->keys != NULL); // FIXME: return error to the caller
+        JSON_ASSERT(object->keys != NULL);
     }
 
     const u32 len = object->len;
@@ -500,7 +499,6 @@ void * __json_object_add(json_object_t *object, const char *key,
 void * __json_set(json_value_t *value, const char *key,
         const json_value_type_t type) {
     if (JSON_EXISTS((*value), (char *)key)) {
-        // FIXME: mem leak! overridden objects are not getitng free'd
         return __json_object_set_in_place(value->object, key, type);
     }
 
