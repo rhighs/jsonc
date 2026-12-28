@@ -520,7 +520,7 @@ json_value_t __json_wrap_object_value(const json_value_t value) {
             i<new_value.object.len;
             i++) {
         const u32 keylen = strlen(new_value.object.props[i].key);
-        new_value.object.keys[i] = (char *)malloc(keylen);
+        new_value.object.keys[i] = (char *)malloc(keylen + 1);
         strcpy(new_value.object.keys[i], new_value.object.props[i].key);
     }
 
